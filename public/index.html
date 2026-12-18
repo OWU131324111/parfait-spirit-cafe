@@ -3,12 +3,315 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>パフェ精霊カフェ</title>
+    <meta name="theme-color" content="#f9f4e9">
+    <meta name="description" content="あなただけのオリジナルパフェを作って販売するカフェゲーム。">
+    <title>Parfait Spirit Cafe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Zen+Maru+Gothic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
   </head>
   <body>
-    <main>
-      <h1>パフェ精霊カフェ</h1>
-      <p>ゲームの準備ができました。カフェの画面はこれから実装します。</p>
-    </main>
+    <div class="page-wrap" id="top">
+      <header class="topbar game-topbar">
+        <a class="brand" href="#home" data-navigate="home" aria-label="Parfait Spirit Cafe タイトル画面">
+          <span class="brand-mark" aria-hidden="true">✿</span>
+          <span class="brand-name">Parfait <b>Spirit Cafe</b></span>
+        </a>
+        <button class="collection-link" type="button" data-navigate="showcase">MY COLLECTION <span aria-hidden="true">♡</span></button>
+        <a class="recipe-room-link" href="/recipe-room.html" aria-label="AIレシピ相談室を開く" title="AIレシピ相談室">AIレシピ相談室 <span aria-hidden="true">✧</span></a>
+        <button class="reset-button" id="reset-button" type="button" title="進行データをリセット">↻ <span>リセット</span></button>
+      </header>
+
+      <main>
+        <section class="home-screen title-screen screen-panel" data-screen="home" aria-labelledby="page-title">
+          <div class="title-cafe-room" aria-hidden="true">
+            <div class="title-window"><i></i><b></b></div><div class="title-shelf"><i></i><i></i><i></i></div>
+            <div class="title-pendant pendant-a"></div><div class="title-pendant pendant-b"></div>
+            <div class="title-cafe-sign">PARFAIT <span>✿</span><small>SPIRIT CAFE</small></div>
+            <div class="title-counter"><span>today's special</span><i class="title-dessert"></i></div>
+            <div class="title-table table-a"></div><div class="title-table table-b"></div>
+            <div class="title-room-floor"></div>
+          </div>
+          <div class="title-copy">
+            <p class="title-kicker">A LITTLE CAFE FULL OF SWEET DREAMS</p>
+            <h1 id="page-title">Parfait <span>Spirit Cafe</span></h1>
+            <p class="title-tagline">あなただけのオリジナルパフェを作って販売しよう！</p>
+            <button class="title-start-button" id="title-start-button" type="button">START <span aria-hidden="true">→</span></button>
+            <button class="title-collection-button" type="button" data-navigate="showcase">MY COLLECTION <span aria-hidden="true">♡</span></button>
+          </div>
+          <div class="title-decoration title-flower" aria-hidden="true">✿</div>
+          <div class="title-decoration title-sparkle" aria-hidden="true">✧</div>
+        </section>
+
+        <section class="management-screen sale-screen screen-panel" data-screen="sale" hidden aria-labelledby="cafe-screen-title">
+          <div class="management-heading"><div><p class="eyebrow section-eyebrow">YOUR CAFE IS OPEN</p><h1 id="cafe-screen-title">パフェを販売中</h1><p>同じオリジナルパフェを、お客さんにお届けしています。</p></div><button class="primary-action" id="start-business-day" type="button">販売をはじめる ♡</button></div>
+          <div class="cafe-management-layout">
+            <div id="cafe-content-mount"></div>
+            <aside class="order-card sale-product-card" id="current-order-card" aria-live="polite">
+              <div class="order-card-top"><span class="order-kicker">TODAY'S PARFAIT</span><span class="order-queue-count" id="order-queue-count">商品を準備しましょう</span></div>
+              <div class="sale-product-art" id="sale-product-art" aria-label="今回販売するパフェ"></div>
+              <h2 class="sale-product-name" id="sale-product-name">まだ商品がありません</h2>
+              <p class="order-request" id="order-request">パフェを制作して、今回の販売商品に登録してください。</p>
+              <div class="sale-live-metrics" id="sale-live-metrics" hidden>
+                <div><small>販売数</small><strong id="sale-live-count">0 個</strong></div>
+                <div><small>売上</small><strong id="sale-live-revenue">¥0</strong></div>
+                <div><small>満足度</small><strong id="sale-live-satisfaction">—</strong></div>
+              </div>
+              <button class="primary-action order-make-button" id="make-order-parfait" type="button">パフェを制作する →</button>
+              <button class="craft-nav-button order-end-button" id="end-business-day" type="button" hidden>販売を終了する</button>
+              <p class="order-help" id="order-help">完成したひとつのパフェを、来店するお客さんが購入します。</p>
+            </aside>
+          </div>
+          <section class="shift-summary" id="shift-summary" hidden aria-live="polite"><p class="eyebrow section-eyebrow">TODAY'S SALES</p><h2 id="shift-summary-title">本日の営業まとめ</h2><div class="shift-summary-stats" id="shift-summary-stats"></div><p id="shift-summary-copy"></p></section>
+        </section>
+
+        <section class="management-screen screen-panel" data-screen="shop" hidden aria-labelledby="shop-screen-title">
+          <button class="back-home" type="button" data-navigate="handmade">← パフェ制作へ戻る</button>
+          <div class="management-heading"><div><p class="eyebrow section-eyebrow">STOCK UP & GROW</p><h1 id="shop-screen-title">材料・設備</h1><p>材料を仕入れ、設備を導入してお店を育てましょう。</p></div><div class="shop-cash-pill">使える資金 <strong id="shop-cash-value">¥18,000</strong></div></div>
+          <section class="material-shop-section"><div class="management-section-heading"><div><span>INGREDIENTS</span><h2>材料の仕入れ</h2></div><p>1回の仕入れで材料を6回分追加します。</p></div><div class="ingredient-shop-grid" id="ingredient-shop-grid"></div></section>
+          <div id="equipment-shop-mount"></div>
+        </section>
+
+        <section class="mode-screen screen-panel" id="ai-maker-panel" hidden aria-labelledby="ai-maker-title">
+          <button class="back-home" id="ai-maker-close" type="button">← 制作画面へ戻る</button>
+          <div class="mode-heading"><p class="eyebrow section-eyebrow">A RECIPE FROM YOUR MOOD</p><h1 id="ai-maker-title">AIパフェメーカー</h1><p>今日の気分や食べたい味を教えてください。AIパティシエが層を重ねて提案します。</p></div>
+          <div class="ai-maker-layout">
+            <form class="ai-prompt-card" id="ai-maker-form">
+              <label for="ai-mood">今日の気分</label>
+              <select id="ai-mood" name="mood"><option value="ごほうび気分">ちょっと贅沢なごほうびがほしい</option><option value="さっぱり">さっぱりしたものが食べたい</option><option value="甘いもの">とびきり甘いものに癒やされたい</option><option value="大人っぽい">大人っぽく、ほろ苦い気分</option><option value="元気">明るく元気になりたい</option><option value="和風">和の味でほっとしたい</option></select>
+              <label for="ai-wish">味や素材の希望 <span>任意</span></label>
+              <textarea id="ai-wish" name="wish" maxlength="120" rows="3" placeholder="例：いちごをたっぷり、チョコは少しだけ"></textarea>
+              <button class="primary-action ai-generate-button" id="ai-generate-button" type="submit"><span>✧</span> この気分で考案する</button>
+              <p class="ai-source-note" id="ai-source-note">気分と希望から、名前・紹介文・層のレシピを作ります。</p>
+            </form>
+            <section class="ai-result-card" id="ai-maker-result" aria-live="polite" hidden>
+              <div class="ai-result-top"><span>AI PÂTISSIER'S IDEA</span><span id="ai-result-badge">今日のおすすめ</span></div>
+              <div class="ai-product-hero"><div class="ai-product-art" id="ai-product-art" aria-hidden="true"></div><div><p class="result-label">あなたへの一杯</p><h2 id="ai-result-name"></h2><p id="ai-result-description"></p></div></div>
+              <div class="ai-layer-heading"><h3>グラスの中の層</h3><span>底から積み重ねます</span></div>
+              <ol class="ai-layer-list" id="ai-layer-list"></ol>
+              <div class="ai-layer-heading"><h3>上のトッピング</h3><span>形のある材料を飾ります</span></div>
+              <ul class="ai-layer-list ai-topping-list" id="ai-topping-list"></ul>
+              <div class="ai-result-actions"><button class="secondary-action" id="ai-edit-recipe" type="button">このレシピを手作りで開く</button><button class="primary-action" id="ai-save-parfait" type="button">保存する ♡</button></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="mode-screen screen-panel" id="manual-panel" data-screen="handmade" hidden aria-labelledby="planning-title">
+          <button class="back-home" type="button" data-navigate="home">← タイトルへ</button>
+
+        <section class="dashboard" aria-label="カフェ経営ダッシュボード" hidden>
+          <article class="metric-card day-metric"><span class="metric-icon">☀️</span><div><small>営業日</small><strong>DAY <span id="metric-day">1</span></strong></div></article>
+          <article class="metric-card"><span class="metric-icon money-icon">￥</span><div><small>店舗資金</small><strong id="metric-cash">¥18,000</strong></div></article>
+          <div class="secondary-metrics" role="group" aria-label="人気の状況">
+            <span>フォロワー <strong id="metric-followers">0</strong></span>
+            <span>口コミ <strong><span id="metric-rating">—</span><i> / 5.0</i></strong></span>
+            <span>ランク <strong id="metric-rank">無名の路地裏カフェ</strong></span>
+          </div>
+        </section>
+
+        <section class="daily-brief" id="morning" aria-labelledby="morning-title" hidden>
+          <div class="brief-weather"><div class="weather-icon" id="weather-emoji" aria-hidden="true">☀️</div><div><span class="brief-label">THIS MORNING</span><h2 id="morning-title">朝のトレンドチェック</h2><p><strong id="weather-label">晴れ</strong><span id="weather-note">おでかけ日和</span></p></div></div>
+          <div class="brief-divider"></div>
+          <div class="trend-copy"><span class="trend-tag" id="trend-tag">#断面萌え</span><h3 id="trend-title">断面萌えがトレンド！</h3></div>
+        </section>
+
+        <section class="planning-section" aria-labelledby="planning-title">
+          <div class="section-heading"><div><p class="eyebrow section-eyebrow">MAKE YOUR OWN PARFAIT</p><h2 id="planning-title">パフェ制作</h2><p>層・アイス・フルーツ・トッピング・旗を自由に組み合わせて、お店の商品を作ります。</p></div><span class="step-note"><b>5 STEPS</b> 層・アイス・飾り・旗・完成</span></div>
+          <div class="active-order-banner" id="active-order-banner" hidden><span>お客さんの注文</span><strong id="active-order-summary"></strong><button type="button" data-navigate="sale">販売を見る</button></div>
+          <div class="craft-shortcuts"><button class="secondary-action" id="open-ai-maker" type="button">AIパフェメーカーを開く ✧</button><button class="craft-nav-button" type="button" data-navigate="shop">材料を仕入れる →</button></div>
+          <div class="craft-workbench" id="craft-workbench">
+            <div class="craft-stagebar" aria-label="制作工程">
+              <button class="craft-stage active" type="button" data-step="layers"><i>01</i><span>層を作る</span></button>
+              <button class="craft-stage" type="button" data-step="icecream"><i>02</i><span>アイスを絞る</span></button>
+              <button class="craft-stage" type="button" data-step="toppings"><i>03</i><span>材料を飾る</span></button>
+              <button class="craft-stage" type="button" data-step="flag"><i>04</i><span>旗を描く</span></button>
+              <button class="craft-stage" type="button" data-step="complete"><i>05</i><span>完成・保存</span></button>
+            </div>
+            <div id="craft-editing-screen">
+            <div class="craft-floor">
+              <aside class="active-tool-card" aria-live="polite">
+                <span class="tool-kicker">いま使う道具</span>
+                <span class="active-tool-icon" id="active-tool-icon">01</span>
+                <strong id="active-tool-name">スプーン</strong>
+                <p id="stage-instruction">材料をタップして、グラスの底から層を重ねます。</p>
+                <div class="selected-material" id="selected-material"><span aria-hidden="true"></span><b>材料を選んでください</b></div>
+                <button class="add-material-button" id="add-selected-material" type="button" disabled hidden>この材料を追加する</button>
+              </aside>
+              <aside class="craft-cup-panel parfait-panel" aria-label="パフェの制作スペース">
+                <div class="preview-top"><span id="preview-status">HANDMADE PARFAIT</span><span class="live-label"><i></i> リアルタイム制作</span></div>
+                  <div class="dessert-scene">
+                  <div class="parfait-cup"><div class="cup-layers" id="cup-layers" role="img" aria-label="グラスの内側に重ねたパフェの層"></div><div class="cup-toppings" id="cup-toppings" role="group" aria-label="グラスの口より上に広がる盛り付けスペース"><svg class="sauce-strokes" id="sauce-strokes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><svg class="cream-strokes" id="cream-strokes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div><div class="parfait-flag" id="parfait-flag" hidden aria-label="ドラッグして配置するオリジナルの旗"><span class="parfait-flag-pole"></span><svg id="parfait-flag-art" viewBox="0 0 100 70" aria-hidden="true"></svg></div><div class="cup-face" aria-hidden="true"><i></i><b>ᴗ</b></div><div class="cup-rim" aria-hidden="true"></div><div class="cup-glass" aria-hidden="true"></div><div class="cup-stem" aria-hidden="true"></div><div class="cup-foot" aria-hidden="true"></div><div class="cup-shine" aria-hidden="true"></div></div>
+                  <div class="dessert-shadow"></div>
+                </div>
+                <h3 class="preview-menu" id="preview-menu">新しいパフェ</h3>
+                <p class="preview-ingredients" id="preview-ingredients">材料を選んで、グラスに重ねましょう</p>
+                <div class="preview-layer-legend" id="preview-layer-legend" aria-label="材料の種類ごとの使用数"></div>
+              </aside>
+              <aside class="craft-guide-card">
+                <span class="tool-kicker">できあがりまで</span>
+                <strong class="craft-piece-count" id="craft-piece-count" aria-live="polite">材料 0 点 · 量 0</strong>
+                <p id="craft-guide-copy">層の材料を選び、下から順に積み重ねます。</p>
+                <button id="undo-craft" class="craft-action" type="button" disabled>↶ ひとつ戻す</button>
+                <button id="remove-craft" class="craft-action remove-craft" type="button" disabled>選んだ材料を取る</button>
+                <div class="craft-materials-heading"><strong id="craft-list-title">作った層</strong><span id="craft-list-order">下から順</span></div>
+                <p class="craft-material-empty" id="craft-material-empty">まだ材料はありません</p>
+                <ol class="craft-material-list" id="craft-material-list" aria-label="現在の工程で追加した材料一覧"></ol>
+                <button class="finish-craft-button" id="finish-craft-button" type="button" disabled>アイスを絞る →</button>
+              </aside>
+            </div>
+            <div class="material-tray">
+              <div class="material-tray-heading">
+                <div><span class="tool-kicker" id="material-stage-label">STEP 01 · 層を作る</span><h3 id="material-tray-title">層に使う材料を選ぶ</h3></div>
+                <label class="portion-control" for="portion-input"><span id="portion-label">すくう量</span><input id="portion-input" type="range" min="1" max="5" value="2"><output id="portion-value" for="portion-input">2</output></label>
+              </div>
+              <p class="material-tray-hint" id="material-tray-hint">材料をタップするたびに、選んだ量で層が重なります。</p>
+              <div class="slot-grid" id="slot-grid"></div>
+            </div>
+            <div class="craft-navigation"><button class="craft-nav-button" id="previous-stage" type="button" disabled>← 前の工程</button><span id="stage-progress">STEP 1 / 5</span></div>
+            </div>
+            <section class="flag-editor-screen" id="flag-editor-screen" hidden aria-labelledby="flag-editor-title">
+              <div class="flag-editor-heading"><p class="eyebrow section-eyebrow">A FLAG MADE BY YOU</p><h3 id="flag-editor-title">旗のデザイン</h3><p>白い旗に好きな模様を描いて、パフェに飾りましょう。</p></div>
+              <div class="flag-editor-layout">
+                <div class="flag-drawing-area">
+                  <span class="flag-editor-pole" aria-hidden="true"></span>
+                  <svg class="flag-canvas" id="flag-canvas" viewBox="0 0 100 70" role="img" aria-label="旗に絵を描くキャンバス"></svg>
+                </div>
+                <div class="flag-editor-tools">
+                  <label for="flag-color">ペンの色<input id="flag-color" type="color" value="#c86f78"></label>
+                  <label for="flag-width">ペンの太さ<input id="flag-width" type="range" min="1" max="10" value="3"><output for="flag-width">3</output></label>
+                  <button class="craft-action" id="flag-eraser" type="button" aria-pressed="false">消しゴム</button>
+                  <button class="craft-action" id="flag-undo" type="button" disabled>↶ ひとつ戻す</button>
+                  <p id="flag-tool-status" aria-live="polite">ペンで自由に描けます</p>
+                </div>
+              </div>
+              <div class="flag-editor-actions"><button class="craft-nav-button" id="flag-back-button" type="button">← トッピングを飾る</button><button class="craft-nav-button" id="skip-flag-button" type="button">旗を付けずに完成</button><button class="primary-action" id="place-flag-button" type="button">この旗をパフェに飾る</button></div>
+            </section>
+            <section class="handmade-complete-screen" id="craft-complete-screen" hidden aria-labelledby="handmade-complete-title">
+              <div class="handmade-complete-art" id="handmade-final-art" aria-hidden="true"></div>
+              <div class="handmade-complete-copy">
+                <p class="eyebrow section-eyebrow">PARFAIT COMPLETE</p>
+                <h3 id="handmade-complete-title">パフェが完成しました</h3>
+                <label class="handmade-name-field" for="handmade-name">パフェの名前<input id="handmade-name" type="text" maxlength="40" value="新しいパフェ" autocomplete="off"></label>
+                <div class="completion-price-field"><label class="field-label" for="price-input">販売価格</label><div class="price-input-wrap"><span>¥</span><input id="price-input" type="number" min="100" max="10000" step="1" value="850" inputmode="numeric"><small>円</small></div><small class="completion-price-hint">100〜10,000円で設定できます</small></div>
+                <div class="handmade-recipe-summary">
+                  <div><strong>グラスの層</strong><ol id="handmade-final-layers"></ol></div>
+                  <div><strong>トッピング</strong><ul id="handmade-final-toppings"></ul></div>
+                </div>
+                <div class="handmade-complete-actions">
+                  <button class="craft-nav-button" id="return-to-editing" type="button">← 編集に戻る</button>
+                  <button class="primary-action" id="serve-order-button" type="button" hidden>このパフェを販売する →</button>
+                  <button class="primary-action" id="final-save-parfait" type="button">保存してショーウィンドウへ ♡</button>
+                  <button class="new-parfait-button" id="new-parfait-button" type="button">新しいパフェを作る</button>
+                </div>
+              </div>
+            </section>
+          </div>
+          <details class="recipe-panel business-panel">
+            <summary class="fold-summary"><span class="fold-title"><small>MENU & SERVICE</small><strong>商品設定と営業</strong></span><span class="business-panel-summary">商品名・価格・試食・営業を設定</span></summary>
+            <div class="business-panel-content">
+              <div class="menu-fields">
+                <label class="field-label" for="menu-name">パフェの商品名</label>
+                <input id="menu-name" type="text" maxlength="40" value="いちごのごほうびパフェ" autocomplete="off">
+              </div>
+              <div class="unit-economics" aria-live="polite">
+                <div><small>1個あたりの原価</small><strong id="unit-cost">¥0</strong></div>
+                <span class="econ-operator">−</span>
+                <div><small>設定売価</small><strong id="unit-price">¥850</strong></div>
+                <span class="econ-operator">＝</span>
+                <div class="gross-profit"><small>1個あたりの粗利</small><strong id="unit-profit">¥0</strong></div>
+              </div>
+              <section class="tasting-card" aria-labelledby="tasting-title">
+                <div class="tasting-heading"><span class="tasting-icon">✦</span><div><small>PARFAIT STYLIST</small><h3 id="tasting-title">AIの試食コメント</h3></div></div>
+                <p class="tasting-hint" id="tasting-hint">素材を決めたら、AIに味と見た目を見てもらいましょう。</p>
+                <div class="tasting-result" id="tasting-result" hidden>
+                  <div class="suggested-product"><span>AIのおすすめ商品名</span><strong id="ai-product-name"></strong><button id="apply-ai-name" type="button">この名前を使う</button></div>
+                  <p class="ai-description" id="ai-description"></p>
+                  <div class="ai-score-grid" id="ai-score-grid"></div>
+                  <small class="analysis-mode" id="analysis-mode"></small>
+                </div>
+                <button class="analyze-button" id="analyze-button" type="button">✧ AIに分析してもらう</button>
+              </section>
+              <button class="register-button" id="register-button" type="button"><span>📖</span><span><b>図鑑に登録して制作</b><small id="register-caption">試作材料費を支払い、パフェ図鑑に保存します</small></span><strong id="register-cost">¥0</strong></button>
+              <p class="register-note" id="register-note" aria-live="polite"></p>
+              <button class="serve-button" id="serve-button" type="button" hidden><span class="serve-icon">営業</span><span><b class="serve-label">お店を開ける</b><small>販売画面からお店を開きます</small></span><span class="serve-arrow">→</span></button>
+              <p class="serve-caption" id="serve-caption">パフェを完成させると、同じ商品をお客さんに販売できます。</p>
+            </div>
+          </details>
+        </section>
+
+        </section>
+
+        <section class="mode-screen screen-panel showcase-screen" data-screen="showcase" hidden aria-labelledby="showcase-title">
+          <button class="back-home" type="button" data-navigate="home">← タイトルへ戻る</button>
+          <div id="collection-mount"></div>
+          <div class="mode-heading showcase-heading"><p class="eyebrow section-eyebrow">YOUR PARFAIT COLLECTION</p><h1 id="showcase-title">マイ・ショーウィンドウ</h1><p>お気に入りを飾って、工房に並ぶ一杯をいつでも眺めましょう。</p><div class="showcase-stats"><span><strong id="showcase-display-count">0</strong>品 展示中</span><span><strong id="showcase-total-count">0</strong>品 保存</span></div></div>
+          <section class="showcase-shelf-section" aria-labelledby="display-shelf-title"><div class="showcase-section-heading"><div><span>✧ DISPLAY</span><h2 id="display-shelf-title">ショーウィンドウ</h2></div><small>展示するパフェはいつでも入れ替えできます</small></div><p id="showcase-empty" class="showcase-empty">まだ展示中のパフェはありません。保存したパフェを飾ってみましょう。</p><div class="showcase-display-grid" id="showcase-display-grid"></div></section>
+          <section class="saved-section" aria-labelledby="saved-title"><div class="showcase-section-heading"><div><span>✿ THE ATELIER'S BOOK</span><h2 id="saved-title">保存したパフェ</h2></div><small>制作方法・材料・日付を記録しています</small></div><p id="saved-empty" class="showcase-empty">完成したパフェはここに保存されます。</p><div class="saved-parfait-grid" id="saved-parfait-grid"></div></section>
+          <div id="journal-mount"></div>
+        </section>
+
+        <section class="collection-section" id="parfait-book" aria-labelledby="parfait-book-title" hidden>
+          <details class="fold-section">
+            <summary class="fold-summary"><span class="fold-title"><small>YOUR SWEET COLLECTION</small><strong id="parfait-book-title">パフェ図鑑</strong></span><span class="collection-total" id="collection-total">0品</span></summary>
+            <div class="fold-content"><p class="collection-empty" id="collection-empty">完成したパフェを登録すると、ここにコレクションされます。</p><div class="collection-grid" id="collection-grid"></div></div>
+          </details>
+        </section>
+
+        <section class="cafe-section" aria-labelledby="cafe-title" hidden>
+          <details class="fold-section" id="cafe-details">
+            <summary class="fold-summary"><span class="fold-title"><small>DOORS OPEN</small><strong id="cafe-title">今日のカフェ店内</strong></span><span class="stage-status" id="stage-status"><i></i> 開店準備中</span></summary>
+            <div class="fold-content">
+              <div class="cafe-stage" id="cafe-stage" aria-label="お客さんが来店するカフェ店内ステージ">
+                <div class="stage-window"><span class="window-sun">✦</span><span class="window-cloud" aria-hidden="true"></span><span class="window-plant" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                <div class="stage-shelf"><span>珈琲</span><span>✿</span><span>菓子</span></div>
+                <div class="stage-pendant pendant-one"></div><div class="stage-pendant pendant-two"></div>
+                <div class="stage-sign"><span>PARFAIT</span><b>✿</b><small>CAFE</small></div>
+                <div class="stage-door"><span>OPEN</span><i>◦</i></div>
+                <div class="stage-counter"><div class="counter-top"></div><div class="counter-front"><span>今日のおすすめ</span><b class="counter-dessert" aria-hidden="true"><i></i></b><small>made with love</small></div></div>
+                <div class="stage-table table-left"><span>♡</span><i></i></div><div class="stage-table table-right"><span>✿</span><i></i></div>
+                <div class="guest-layer" id="guest-layer" aria-live="polite"></div>
+                <div class="stage-floor"></div>
+              </div>
+              <p class="stage-caption" id="stage-caption">オリジナルパフェを登録して、お店に並べましょう。</p>
+            </div>
+          </details>
+        </section>
+
+        <section class="investment-section" id="shop" aria-labelledby="shop-title" hidden>
+          <details class="fold-section">
+            <summary class="fold-summary"><span class="fold-title"><small>GROW YOUR BUZZ</small><strong id="shop-title">バズ強化ショップ</strong></span><span class="shop-balance">使える資金 <strong id="shop-cash">¥18,000</strong></span></summary>
+            <div class="fold-content"><div class="upgrade-grid" id="upgrade-grid"></div></div>
+          </details>
+        </section>
+
+        <section class="result-section result-screen screen-panel" id="result-section" data-screen="result" aria-labelledby="result-heading" hidden>
+          <div class="result-title-row"><div><p class="eyebrow section-eyebrow">TODAY'S SWEET SUCCESS</p><h2 id="result-heading">最終評価</h2><p class="result-context" id="result-context"></p></div><span class="viral-stamp" id="viral-stamp">✧ おつかれさま</span></div>
+          <div class="pink-result-hero">
+            <div class="result-parfait-art" id="result-product-art" aria-label="販売したパフェ"></div>
+            <div class="pink-result-title"><span>今回の販売商品</span><h3 id="result-parfait-name">今日のパフェ</h3><div class="result-cafe-rank" id="result-cafe-rank">カフェランク</div><div class="result-star-rating"><strong id="review-rating">0.0</strong><span id="review-stars">☆☆☆☆☆</span><small>お客さんの評価</small></div><div class="result-ai-rating"><small>AI評価</small><strong id="ai-rating-value">0.0</strong><span id="ai-rating-stars">☆☆☆☆☆</span><small>/ 5</small></div></div>
+            <div class="result-score-medal"><small>総合スコア</small><strong id="score-total">0</strong><span>/ 100 点</span></div>
+          </div>
+          <div class="result-overview" id="result-overview"></div>
+          <div class="result-columns">
+            <article class="review-card result-comment-card"><div class="card-heading"><span class="card-icon">💬</span><div><small>店長からひとこと</small><h3>今日のふりかえり</h3></div></div><p class="review-text" id="review-text"></p><div class="result-feedback-grid"><section><h4>良かった点</h4><ul id="evaluation-good-points"></ul></section><section><h4>改善点</h4><ul id="evaluation-improvements"></ul></section></div><span class="review-source" id="review-source">パフェカフェ店長</span></article>
+            <article class="score-card result-score-card"><div class="card-heading"><span class="card-icon">🍓</span><div><small>PARFAIT REPORT</small><h3>パフェ・経営の総合評価</h3></div></div><div class="score-list" id="score-list"></div></article>
+          </div>
+          <div class="next-day-banner result-next-banner"><span>🍨</span><p>次は空のグラスから、新しいオリジナルパフェを作りましょう。</p><button class="primary-action" id="result-next-parfait" type="button">次のパフェを作る →</button></div>
+        </section>
+
+        <section class="journal-section" id="journal-section" aria-labelledby="journal-title" hidden>
+          <details class="fold-section">
+            <summary class="fold-summary"><span class="fold-title"><small>FROM THE COUNTER</small><strong id="journal-title">営業日誌</strong></span><span class="journal-total" id="journal-total">0日分</span></summary>
+            <div class="fold-content"><p class="journal-empty" id="journal-empty">最初の営業を終えると、今日の記録がここに残ります。</p><div class="journal-list" id="journal-list"></div></div>
+          </details>
+        </section>
+
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </main>
+      <svg class="visual-defs" aria-hidden="true" focusable="false"><defs><clipPath id="parfait-bowl-clip" clipPathUnits="objectBoundingBox"><path d="M0 0 C.2 .035 .8 .035 1 0 C.98 .38 .78 .82 .64 .96 Q.5 1.08 .36 .96 C.22 .82 .02 .38 0 0Z"/></clipPath></defs></svg>
+      <footer class="footer">sweet layers, good stories</footer>
+    </div>
   </body>
 </html>

@@ -2,14 +2,13 @@
   "name": "parfait-spirit-cafe",
   "version": "0.1.0",
   "private": true,
-  "type": "module",
-  "description": "A parfait-making game about raising a spirit companion.",
+  "description": "A parfait cafe management game about SNS buzz and customer reviews.",
   "engines": {
     "node": ">=22.0.0"
   },
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "node --watch src/server.js"
+    "start": "node ./server.js",
+    "dev": "node --watch ./server.js"
   },
   "dependencies": {
     "dotenv": "^18.0.10",

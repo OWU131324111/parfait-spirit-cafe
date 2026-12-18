@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f9f4e9">
+    <meta name="description" content="材料や気分に合わせて、AIパティシエとスイーツのレシピを相談できます。">
+    <title>AIレシピ相談室 · Parfait Spirit Cafe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Zen+Maru+Gothic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/recipe-room.css">
+    <script src="/recipe-room.js" defer></script>
+  </head>
+  <body>
+    <div class="page-wrap recipe-room-page">
+      <header class="topbar recipe-room-topbar">
+        <a class="brand" href="/" aria-label="Parfait Spirit Cafe ゲームへ戻る">
+          <span class="brand-mark" aria-hidden="true">✿</span>
+          <span class="brand-name">Parfait <b>Spirit Cafe</b></span>
+        </a>
+        <a class="recipe-game-link" href="/">← カフェゲームへ戻る</a>
+      </header>
+
+      <main>
+        <section class="recipe-room-hero" aria-labelledby="recipe-room-title">
+          <div class="recipe-room-hero-copy">
+            <p class="eyebrow">YOUR LITTLE SWEET CONSULTATION</p>
+            <h1 id="recipe-room-title">AIレシピ相談室 <span>✧</span></h1>
+            <p>冷蔵庫にある材料から、味の組み合わせまで。AIパティシエと気軽にお話ししましょう。</p>
+          </div>
+          <div class="recipe-room-hero-art" aria-hidden="true">🍰<span>✦</span></div>
+        </section>
+
+        <div class="recipe-room-layout">
+          <section class="recipe-chat-panel" aria-label="AIパティシエとのチャット">
+            <div class="recipe-chat-heading">
+              <div class="recipe-chef-avatar" aria-hidden="true">🍓</div>
+              <div><strong>AIパティシエ</strong><span>スイーツのこと、何でもどうぞ</span></div>
+              <span class="recipe-chat-status"><i></i> 相談受付中</span>
+            </div>
+
+            <div class="recipe-chat-messages" id="recipe-chat-messages" aria-live="polite" aria-relevant="additions text">
+              <div class="recipe-chat-welcome" id="recipe-chat-welcome">
+                <span aria-hidden="true">☕</span>
+                <h2>今日はどんなお菓子にしましょう？</h2>
+                <p>材料を教えてレシピを考えたり、味の相性や盛り付けを相談できます。</p>
+                <div class="recipe-starters" aria-label="相談例">
+                  <button type="button" data-starter="バナナとヨーグルトがあります。簡単なスイーツを提案して。">バナナとヨーグルトで何か作りたい</button>
+                  <button type="button" data-starter="いちごとチョコの相性を教えて。甘さと食感のバランスも相談したいです。">いちごとチョコの相性は？</button>
+                  <button type="button" data-starter="家にある材料で、火を使わないおやつを考えて。">火を使わないおやつを考えて</button>
+                </div>
+              </div>
+              <div class="recipe-chat-loading" id="recipe-chat-loading" hidden><span></span><span></span><span></span><small>レシピを考えています</small></div>
+            </div>
+
+            <form class="recipe-chat-composer" id="recipe-chat-form">
+              <label class="visually-hidden" for="recipe-chat-input">相談内容</label>
+              <textarea id="recipe-chat-input" name="message" rows="2" maxlength="2000" placeholder="材料や、作ってみたいお菓子を入力…" required></textarea>
+              <div class="recipe-composer-bottom">
+                <span id="recipe-chat-error" role="status"></span>
+                <button class="recipe-send-button" id="recipe-chat-send" type="submit"><span>送信する</span><b aria-hidden="true">↑</b></button>
+              </div>
+            </form>
+            <p class="recipe-chat-footnote">例：手元の材料・苦手な味・作りたいシーンなどを教えてください。</p>
+          </section>
+
+          <aside class="saved-recipes-panel" aria-labelledby="saved-recipes-title">
+            <div class="saved-recipes-heading">
+              <span aria-hidden="true">♡</span>
+              <div><p class="eyebrow">YOUR RECIPE BOOK</p><h2 id="saved-recipes-title">保存したレシピ</h2></div>
+            </div>
+            <p class="saved-recipes-intro">お気に入りはここに保存。いつでも見返せます。</p>
+            <p class="saved-recipes-empty" id="saved-recipes-empty">まだレシピはありません。気に入った提案を保存してみましょう。</p>
+            <div class="saved-recipes-list" id="saved-recipes-list"></div>
+            <p class="saved-recipes-storage-note">このブラウザーに保存されます。</p>
+          </aside>
+        </div>
+      </main>
+
+      <footer class="recipe-room-footer">Parfait Spirit Cafe <span>·</span> Sweet ideas, made together.</footer>
+    </div>
+  </body>
+</html>
